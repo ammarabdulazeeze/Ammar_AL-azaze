@@ -605,7 +605,7 @@ p{margin:0}
 .reach a span{font:400 15px "IBM Plex Sans Arabic";color:var(--mut);direction:ltr}
 @media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
 footer{padding:0 max(5vw,16px) 28px;overflow:hidden}
-.giant{font:800 clamp(56px,14.5vw,230px)/.9 var(--d);letter-spacing:-.04em;white-space:nowrap;text-align:center;padding-block:40px 10px}
+.giant{font:800 clamp(34px,12.6vw,230px)/.9 var(--d);letter-spacing:-.04em;white-space:nowrap;text-align:center;padding-block:40px 10px}
 
 .fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:20px}
 .fb nav{display:flex;flex-wrap:wrap;gap:18px}.fb a{text-decoration:none}.fb a:hover{color:var(--ink)}
@@ -1099,6 +1099,7 @@ const wa=CONTACT.whatsapp.replace(/\D/g,"");let waA=null;const updWa=()=>{if(waA
 if(wa){waA=document.createElement("a");waA.className="btn ac";waA.target="_blank";waA.rel="noopener";waA.textContent="أرسلها على واتساب";$("#fa").prepend(waA)}
 opt("#ptype",TY,"ty");opt("#ptime",TI,"ti");$("#fn").oninput=msg;$("#fi").oninput=msg;msg();
 $("#reach").innerHTML=[wa&&[`https://wa.me/${wa}`,"واتساب","+"+wa],CONTACT.email&&[`mailto:${CONTACT.email}`,"البريد",CONTACT.email]].filter(Boolean).map(([h,l,v])=>`<a href="${h}" target="_blank" rel="noopener">${l}<span>${v}</span></a>`).join("");
+
 /* journey + faq + whatsapp card */
 {const jl=$("#jl");if(jl){const its=[...jl.querySelectorAll(".jc")],jf=$("#jfill"),jn=$("#jn"),jt=$("#jt"),jd=$("#jd"),jb=$("#jbf");let last=-1,qd=0;
  const upd=()=>{qd=0;const r=jl.getBoundingClientRect(),m=innerHeight*.55,p=Math.min(1,Math.max(0,(m-r.top)/r.height));jf.style.setProperty("--jf",(p*100).toFixed(1)+"%");let a=0;its.forEach((el,i)=>{if(el.getBoundingClientRect().top<m)a=i});its.forEach((el,i)=>el.classList.toggle("on",i<=a&&r.top<m));jb.style.setProperty("--jp",((a+1)/its.length*100)+"%");if(a!==last){last=a;jn.textContent=String(a+1).padStart(2,"0");jt.textContent=its[a].dataset.t;jd.textContent=its[a].dataset.d}};

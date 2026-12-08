@@ -503,7 +503,9 @@ footer{padding:0 max(5vw,16px) 28px;overflow:hidden}
 
 /* detail view */
 .dv{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;clip-path:circle(0 at var(--ox,50%) var(--oy,50%));transition:clip-path .9s var(--e),visibility 0s .9s}
-.dv.open{visibility:visible;clip-path:circle(150% at var(--ox,50%) var(--oy,50%));transition:clip-path .9s var(--e),visibility 0s}
+.dv.open.done{clip-path:none}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
+.dv.open{visibility:visible;-webkit-overflow-scrolling:touch;clip-path:circle(150% at var(--ox,50%) var(--oy,50%));transition:clip-path .9s var(--e),visibility 0s}
 .dbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .dbar .btn{min-height:44px;padding:0 18px}
 .dbar output{font:600 14px var(--d);color:var(--mut);font-variant-numeric:tabular-nums}
@@ -954,7 +956,7 @@ $("#brief").onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.
 
 /* smooth scroll */
 let lenis=null;
-try{if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});}}catch(_){lenis=null}
+try{if(!reduce&&window.Lenis&&matchMedia("(hover:hover) and (pointer:fine)").matches){lenis=new Lenis({duration:1.15,smoothWheel:true});}}catch(_){lenis=null}
 const scrollToY=y=>{if(lenis)lenis.scrollTo(y,{duration:1.4});else scrollTo({top:y,behavior:reduce?"auto":"smooth"})};
 const scrollToEl=el=>scrollToY(el.getBoundingClientRect().top+scrollY-80);
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest(".dv")||a.dataset.open)return;const id=a.getAttribute("href").slice(1);const el=id?document.getElementById(id):null;if(el&&!id.startsWith("p-")){e.preventDefault();scrollToEl(id==="home"?document.body:el)}});
@@ -975,6 +977,7 @@ let lastS=scrollY,velS=0;
 const loop=t=>{if(lenis)lenis.raf(t);
  const y=scrollY;velS=velS*.85+(y-lastS)*.15;lastS=y;
  if(!drag&&!reduce){if(Math.abs(vel)>.06)vel*=.95;ang+=vel+velS*.02}
+ if(dvOpen&&dv.classList.contains("done")){requestAnimationFrame(loop);return}
  const hp=Math.min(1,y/Math.max(1,innerHeight));tiltX=-11-hp*12;ringDraw();
  if(!reduce){if(Math.abs(velS)>.5)mqdir=velS>0?1:-1;mqx+=(1.1+Math.min(14,Math.abs(velS)*.5))*mqdir;const half=mqHalf;if(half){mqx=((mqx%half)+half)%half;mqt.style.transform=`translate3d(${mqx}px,0,0)`}}
  if(pinned){const p=selP();track.style.transform=`translate3d(${p*max}px,0,0)`;$("#prog").style.setProperty("--p",p);const vw=innerWidth;panels.forEach(el=>{const r=el.getBoundingClientRect(),d=Math.min(1,Math.abs(r.left+r.width/2-vw/2)/vw);el.style.transform=`scale(${1-d*.14})`;el.style.opacity=1-d*.5});$("#cnt").textContent=`${Math.round(p*(panels.length-1))+1} / ${panels.length}`}
@@ -983,7 +986,7 @@ const loop=t=>{if(lenis)lenis.raf(t);
  requestAnimationFrame(loop)};
 
 /* ===== detail view ===== */
-const dv=$("#dv");let dvOpen=false,cur=null,tourTick=null,fromClick=false;
+const dv=$("#dv");let dvT=0,dvOpen=false,cur=null,tourTick=null,fromClick=false;
 const LIST=P;
 const loadFont=f=>{if(!FONTS.includes(f)||document.querySelector(`link[data-f="${f}"]`))return;const l=document.createElement("link");l.rel="stylesheet";l.dataset.f=f;l.href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(f).replace(/%20/g,"+")}:wght@400;700&display=swap`;document.head.append(l)};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -1042,7 +1045,7 @@ const tourSetup=()=>{const tour=$("#tour");tourTick=null;if(!tour)return;const i
   const yr=cut*cap/PH,ys=Math.round(yr).toLocaleString("en");$("#btag").textContent=`y = ${ys}px · render()`;$("#rdy").textContent=ys;
   for(const q of gs){const hit=yr>=q[1]&&yr<=q[1]+q[2];if(q[0]._h!==hit){q[0]._h=hit;q[0].classList.toggle("hit",hit)}}
   let j=0;cuts.forEach((c,k)=>{if(yr>=c)j=k});
-  term(j,p>.985);if(j!==lastJ){lastJ=j;chs.forEach((b,k)=>b.classList.toggle("on",k===j));const on=chs[j];if(on)on.scrollIntoView({block:"nearest"})}
+  term(j,p>.985);if(j!==lastJ){lastJ=j;chs.forEach((b,k)=>b.classList.toggle("on",k===j));const on=chs[j];if(on){const bx2=on.parentElement,a=on.getBoundingClientRect(),c=bx2.getBoundingClientRect();if(bx2.scrollHeight>bx2.clientHeight+2)bx2.scrollBy({top:(a.top+a.height/2)-(c.top+c.height/2),behavior:"smooth"})}}
   mb.style.transform=`translate3d(0,${-p*Math.max(0,mb.offsetHeight-mw.clientHeight)}px,0)`;$("#tpg").style.setProperty("--p",p);
   if(innerWidth>900){const tr=tin.getBoundingClientRect(),fr=win.getBoundingClientRect(),cr=card.getBoundingClientRect();ext.style.top=(fr.top-tr.top+by)+"px";ext.style.left=(fr.right-tr.left)+"px";ext.style.width=Math.max(0,cr.left-fr.right)+"px"}};
  chs.forEach(b=>b.onclick=()=>{const j=+b.dataset.j,{PH,H,by}=geo(),y=cuts[j]/cap*PH+4,p=Math.min(1,Math.max(0,(y-by)/(H||1))),tot=tour.offsetHeight-innerHeight;dv.scrollTo({top:tour.offsetTop+p*tot-76+1,behavior:"smooth"})});
@@ -1056,10 +1059,10 @@ const render=p=>{cur=p;dv.innerHTML=detailHTML(p);dv.style.setProperty("--c",p.c
 const openDetail=(k,src)=>{const p=byK[k];if(!p)return;document.title=p.n+" · عمار العزعزي";
  if(dvOpen){const go=()=>render(p);if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go();return}
  const r=src?src.getBoundingClientRect():null;dv.style.setProperty("--ox",r?r.left+r.width/2+"px":"50%");dv.style.setProperty("--oy",r?r.top+r.height/2+"px":"50%");
- render(p);dvOpen=true;dv.classList.add("open");document.body.classList.add("lock");lenis&&lenis.stop();setTimeout(()=>$("#dBack")&&$("#dBack").focus({preventScroll:true}),400)};
+ render(p);dvOpen=true;dv.classList.remove("done");dv.classList.add("open");clearTimeout(dvT);dvT=setTimeout(()=>{if(dvOpen)dv.classList.add("done")},reduce?0:950);document.body.classList.add("lock");lenis&&lenis.stop();setTimeout(()=>$("#dBack")&&$("#dBack").focus({preventScroll:true}),400)};
 let afterClose=null;
 const closeDetail=cb=>{afterClose=cb||null;if(location.hash.startsWith("#p-")){if(fromClick){fromClick=false;history.back()}else{history.replaceState(null,"",location.pathname+location.search);hideDetail()}}else hideDetail()};
-const hideDetail=()=>{if(!dvOpen)return;dvOpen=false;dv.classList.remove("open");document.body.classList.remove("lock");lenis&&lenis.start();tourTick=null;document.title="عمار العزعزي";const f=afterClose;afterClose=null;f&&f()};
+const hideDetail=()=>{if(!dvOpen)return;dvOpen=false;clearTimeout(dvT);if(dv.classList.contains("done")){dv.classList.remove("done");void dv.offsetWidth}dv.classList.remove("open");document.body.classList.remove("lock");lenis&&lenis.start();tourTick=null;document.title="عمار العزعزي";const f=afterClose;afterClose=null;f&&f()};
 const route=()=>{const m=location.hash.match(/^#p-([a-z]+)$/);if(m&&byK[m[1]])openDetail(m[1],lastSrc);else hideDetail()};
 let lastSrc=null;
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o||e.target.closest("[data-ext]"))return;if(o.closest("#fx"))closeFx();if(o.closest(".stage")&&moved>6)return;e.preventDefault();lastSrc=o;const h="#p-"+o.dataset.open;if(location.hash===h)return;fromClick=!dvOpen||fromClick;if(dvOpen)history.replaceState(null,"",h),route();else location.hash=h});

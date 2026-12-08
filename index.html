@@ -491,6 +491,115 @@ p{margin:0}
 .msg{white-space:pre-wrap;font-size:14px;line-height:1.8;background:var(--bg);border-radius:18px;padding:16px;min-height:120px}
 .fa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ok{font-size:14px;color:var(--ink);font-weight:600}
+/* ===== journey ===== */
+.jr{margin-top:clamp(70px,9vw,130px)}
+.jh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.jh h2{font:800 clamp(40px,6vw,84px)/1 var(--d);letter-spacing:-.03em;margin:0}
+.jg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.jside{position:sticky;top:110px;background:var(--ink);color:#fff;border-radius:32px;padding:clamp(22px,3vw,36px);overflow:hidden;isolation:isolate}
+.jside::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--ac);filter:blur(80px);opacity:.22;top:-90px;inset-inline-start:-60px;z-index:-1}
+.jside small{font:600 13px var(--d);color:#a5a5ad;letter-spacing:.04em}
+.jbig{display:flex;align-items:baseline;gap:10px;margin-top:14px;direction:ltr;justify-content:flex-end}
+.jbig b{font:800 clamp(64px,8vw,112px)/.9 var(--d);letter-spacing:-.05em;color:var(--ac)}
+.jbig span{font:600 22px var(--d);color:#6f6f78}
+.jside h3{font:700 clamp(22px,2.2vw,30px)/1.3 var(--d);margin:16px 0 4px;min-height:1.3em}
+.jside p{color:#b8b8c0;font-size:15px;margin:0;min-height:3.4em}
+.jbar{height:4px;border-radius:9px;background:#26262b;margin-top:22px;overflow:hidden}
+.jbar i{display:block;height:100%;width:var(--jp,0%);background:var(--ac);border-radius:inherit;transition:width .25s linear}
+.jl{list-style:none;margin:0;padding:0;position:relative;padding-inline-start:46px}
+.jl::before,.jfill{content:"";position:absolute;inset-inline-start:15px;top:10px;bottom:10px;width:2px;background:var(--line);border-radius:2px}
+.jfill{background:var(--ink);bottom:auto;height:var(--jf,0%);transition:height .2s linear}
+.jc{position:relative;padding-bottom:clamp(22px,3vw,34px)}
+.jdot{position:absolute;inset-inline-start:-46px;top:26px;width:32px;height:32px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;font:800 12px var(--d);color:var(--mut);transition:all .5s var(--e)}
+.jc.on .jdot{background:var(--ac);color:var(--ink);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ink)}
+.jcard{background:var(--paper);border-radius:26px;padding:clamp(20px,2.6vw,30px);box-shadow:0 0 0 1px var(--line);transition:transform .6s var(--e),box-shadow .6s var(--e)}
+.jc.on .jcard{box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,0,0,.35);transform:translateX(calc(var(--dir,1)*-6px))}
+.jcard small{font:600 12px var(--d);color:var(--mut);letter-spacing:.06em}
+.jcard h3{font:800 clamp(22px,2.2vw,30px)/1.25 var(--d);margin:8px 0 2px}
+.jcard em{font-style:normal;font-weight:600;font-size:15px;background:linear-gradient(transparent 55%,var(--ac) 55%,var(--ac) 92%,transparent 92%)}
+.jcard p{color:var(--mut);margin:12px 0 0}
+.jtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.jtags span,.jtags a{font:600 13px var(--d);padding:6px 12px;border-radius:99px;background:var(--bg);text-decoration:none;white-space:nowrap}
+.jtags a{background:var(--ink);color:#fff;display:inline-flex;gap:6px;align-items:center;transition:background .3s,color .3s}
+.jtags a::after{content:"↖";font-size:11px;opacity:.7}
+.jtags a:hover{background:var(--ac);color:var(--ink)}
+.jnow .jcard{background:var(--ink);color:#fff;box-shadow:none}
+.jnow .jcard small{color:#a5a5ad}
+.jnow .jdot{background:var(--ink);box-shadow:none}
+.jnow .jdot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 var(--ac);animation:jpulse 1.8s infinite}
+.jnow .jdot{font-size:0}
+@keyframes jpulse{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.jrole{display:grid;gap:12px;margin-top:18px}
+.jrole div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:18px;background:#18181b;box-shadow:inset 0 0 0 1px #26262b}
+.jrole i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--ac);color:var(--ink);font:800 18px var(--d);font-style:normal}
+.jrole b{display:block;font:700 17px/1.4 var(--d)}
+.jrole span{color:#a5a5ad;font-size:14px}
+@media(max-width:900px){.jg{grid-template-columns:1fr}.jside{position:relative;top:0}.jside p,.jside h3{min-height:0}}
+
+/* ===== faq ===== */
+.fq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px);align-items:start}
+.q-s{position:sticky;top:110px}
+.q-s h2{font:800 clamp(40px,6vw,84px)/1.02 var(--d);letter-spacing:-.03em;margin:0}
+.q-s h2 em{font-style:normal;background:var(--ac);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.q-w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:30px;padding:16px 18px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px var(--line);text-decoration:none;transition:transform .5s var(--e),box-shadow .5s var(--e)}
+.q-w:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--ink),0 24px 40px -28px rgba(0,0,0,.4)}
+.q-w i{width:48px;height:48px;border-radius:16px;background:var(--ink);display:grid;place-items:center}
+.q-w i svg{width:24px;height:24px;fill:var(--ac)}
+.q-w b{display:block;font:700 17px var(--d)}
+.q-w span span{display:block;font-size:14px;color:var(--mut)}
+.q-w em{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-weight:800;transition:transform .5s var(--e)}
+.q-w:hover em{transform:translateX(-4px) rotate(-45deg)}
+.q-l{display:grid;gap:12px}
+.q-i{border-radius:26px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);transition:background .5s var(--e),box-shadow .5s var(--e)}
+.q-i.open{background:var(--paper);box-shadow:inset 0 0 0 1px var(--paper),0 30px 60px -44px rgba(0,0,0,.35)}
+.q-q{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:start;background:none;border:0;padding:clamp(16px,2vw,22px) clamp(16px,2.2vw,26px);cursor:pointer;color:var(--ink);font:700 clamp(17px,1.6vw,20px)/1.45 var(--d)}
+.q-q i{font:800 13px var(--d);font-style:normal;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--bg);color:var(--mut);transition:all .5s var(--e)}
+.q-i.open .q-q i{background:var(--ac);color:var(--ink)}
+.q-q b{position:relative;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--e),background .5s}
+.q-q b::before,.q-q b::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:2px;border-radius:2px;background:currentColor}
+.q-q b::after{transform:rotate(90deg);transition:transform .5s var(--e)}
+.q-i.open .q-q b{background:var(--ink);color:#fff;transform:rotate(180deg)}
+.q-i.open .q-q b::after{transform:rotate(0)}
+.q-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--e)}
+.q-i.open .q-a{grid-template-rows:1fr}
+.q-a>div{overflow:hidden}
+.q-a p{margin:0;padding:0 clamp(16px,2.2vw,26px);padding-inline-start:calc(clamp(16px,2.2vw,26px) + 54px);color:var(--mut);font-size:16px}
+.q-a .jtags{padding:0 clamp(16px,2.2vw,26px) 22px;padding-inline-start:calc(clamp(16px,2.2vw,26px) + 54px)}
+.q-a p:last-child{padding-bottom:22px}
+@media(max-width:900px){.fq{grid-template-columns:1fr}.q-s{position:relative;top:0}.q-a p,.q-a .jtags{padding-inline-start:clamp(16px,2.2vw,26px)}}
+
+/* ===== whatsapp card ===== */
+.wa{margin-top:30px;background:var(--ink);color:#fff;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,0,0,.6)}
+.wa-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 18px;border-bottom:1px solid #222226}
+.wa-av{position:relative;width:46px;height:46px;border-radius:50%;background:var(--ac);color:var(--ink);display:grid;place-items:center;font:800 19px var(--d)}
+.wa-av i{position:absolute;bottom:1px;inset-inline-end:1px;width:12px;height:12px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px var(--ink)}
+.wa-h b{display:block;font:700 16px var(--d)}
+.wa-h small{color:#9d9da6;font-size:13px}
+.wa-h small.typing{color:var(--ac)}
+.wa-h svg{width:26px;height:26px;fill:var(--ac)}
+.wa-chat{padding:18px;display:grid;gap:10px;background:radial-gradient(#1a1a1e 1px,transparent 1.4px) 0 0/16px 16px,#101012;min-height:190px;align-content:end}
+.wa-b{max-width:88%;padding:10px 14px 8px;border-radius:18px;font-size:14.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;position:relative;animation:wain .5s var(--e)}
+.wa-b.in{background:#1f1f23;border-start-start-radius:6px;justify-self:start}
+.wa-b.out{background:var(--ac);color:var(--ink);border-start-end-radius:6px;justify-self:end;max-height:220px;overflow:hidden}
+.wa-b time{display:block;text-align:end;font-size:11px;opacity:.6;margin-top:2px;direction:ltr}
+@keyframes wain{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.wa-n{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-top:1px solid #222226;flex-wrap:wrap}
+.wa-n span{display:block;unicode-bidi:isolate;text-align:end;font:700 clamp(22px,2.4vw,28px)/1 var(--d);direction:ltr;letter-spacing:.02em}
+.wa-n small{display:block;color:#9d9da6;font:500 12px "IBM Plex Sans Arabic";margin-bottom:6px;letter-spacing:0}
+.wa-n button{border:0;background:#1f1f23;color:#fff;border-radius:99px;padding:10px 16px;font:600 14px var(--d);cursor:pointer;transition:background .3s,color .3s}
+.wa-n button:hover{background:#fff;color:var(--ink)}
+.wa-go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 10px 10px;padding:16px 20px;border-radius:22px;background:var(--ac);color:var(--ink);text-decoration:none;font:700 17px var(--d);transition:transform .4s var(--e)}
+.wa-go:hover{transform:translateY(-2px)}
+.wa-go em{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--ac);display:grid;place-items:center;transition:transform .5s var(--e)}
+.wa-go:hover em{transform:rotate(-45deg)}
+.ghc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px;padding:16px 18px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px var(--line);text-decoration:none;transition:box-shadow .4s}
+.ghc:hover{box-shadow:0 0 0 1px var(--ink)}
+.ghc i{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
+.ghc i svg{width:22px;height:22px}
+.ghc b{display:block;font:700 16px var(--d)}
+.ghc span span{font-size:13px;color:var(--mut);direction:ltr;unicode-bidi:isolate;display:block;text-align:end}
+.ghc em{font-style:normal;font-weight:800}
+
 .reach{margin-top:28px}
 .reach a{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font:600 20px var(--d)}
 .reach a span{font:400 15px "IBM Plex Sans Arabic";color:var(--mut);direction:ltr}
@@ -706,6 +815,19 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
       <div><i>٣</i><span><h3>هندسة نظيفة</h3><p>مكوّنات قابلة لإعادة الاستخدام، نماذج متحقَّق منها، ونشر تلقائي، حتى يبقى المشروع سريعًا وسهل التطوير.</p></span></div>
     </div>
   </div>
+  <div class="wrap jr">
+    <div class="jh"><div><h2 class="sp">مسيرتي.</h2><p class="lead">من أول سطر كتبته وحدي، إلى مشاريع حقيقية لعملاء في السعودية. مرّر لتقرأ القصة فصلًا فصلًا.</p></div></div>
+    <div class="jg">
+      <aside class="jside" aria-hidden="true"><small>الفصل</small><div class="jbig"><b id="jn">01</b><span>/ 05</span></div><h3 id="jt">البداية</h3><p id="jd">تعلّم ذاتي</p><div class="jbar"><i id="jbf"></i></div></aside>
+      <ol class="jl" id="jl"><i class="jfill" id="jfill"></i>
+        <li class="jc" data-t="البداية" data-d="تعلّم ذاتي"><span class="jdot">01</span><div class="jcard"><small>الفصل الأول</small><h3>البداية</h3><em>تعلّم ذاتي</em><p>بدأت وحدي: دروس، وتجارب صغيرة أبنيها ثم أهدمها وأعيد بناءها حتى أفهم كيف تعمل. ما زلت أتعلّم شيئًا جديدًا مع كل مشروع.</p><div class="jtags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></li>
+        <li class="jc" data-t="مطوّر حر" data-d="Freelancer"><span class="jdot">02</span><div class="jcard"><small>الفصل الثاني</small><h3>مطوّر حر</h3><em>Freelancer</em><p>حوّلت ما تعلّمته إلى عمل حقيقي: مواقع تعريفية، ومعارض أعمال، ومتاجر، لكل واحد منها هويته الخاصة وتجربته على الجوال.</p><div class="jtags"><span>React</span><span>Tailwind CSS</span><span>PHP</span><a href="#p-anda" data-open="anda">ANDA</a></div></div></li>
+        <li class="jc" data-t="عملاء في السعودية" data-d="عمل عن بُعد"><span class="jdot">03</span><div class="jcard"><small>الفصل الثالث</small><h3>عملاء في السعودية</h3><em>عمل عن بُعد بالكامل</em><p>شركات وجمعيات ومتاجر سعودية وثقت بي عن بُعد: موقع شركة تقنية، وجمعية ثقافية مرخّصة، ومتجر إلكتروني لخدمات المعلمين والمعلمات.</p><div class="jtags"><a href="#p-mathaq" data-open="mathaq">ميثاق إيدج</a><a href="#p-vision" data-open="vision">جمعية رؤية الثقافة</a><a href="#p-tamayuz" data-open="tamayuz">متجر التميز</a></div></div></li>
+        <li class="jc" data-t="منصات وتطبيقات" data-d="من الصفحات إلى المنتجات"><span class="jdot">04</span><div class="jcard"><small>الفصل الرابع</small><h3>منصات وتطبيقات</h3><em>من الصفحات إلى المنتجات</em><p>انتقلت إلى منتجات يستخدمها الناس كل يوم: منصة تعليمية متكاملة بمسارات وتحديات ومتابعة تقدّم، وتطبيقات جوال بـ Flutter.</p><div class="jtags"><span>Flutter</span><span>Laravel</span><a href="#p-noura" data-open="noura">منصة نورة</a><a href="#p-salah" data-open="salah">رفيق المسلم</a><a href="#p-speak" data-open="speak">SpeakPro</a></div></div></li>
+        <li class="jc jnow" data-t="الآن" data-d="دعم فني + تطوير مستقل"><span class="jdot">05</span><div class="jcard"><small>الآن · حتى اليوم</small><h3>دوران، وشغف واحد</h3><div class="jrole"><div><i>١</i><span><b>مهندس دعم فني</b>شركة الحلول النهائية · السعودية · عن بُعد</span></div><div><i>٢</i><span><b>مطوّر مستقل</b>مواقع ومتاجر ومنصات وتطبيقات لعملاء في السعودية</span></div></div><p style="color:#b8b8c0">الدعم الفني علّمني أن أرى المنتج بعين من يستخدمه حين يتعطل، وهذا ما أبني به كل مشروع.</p></div></li>
+      </ol>
+    </div>
+  </div>
 </section>
 
 <section id="process" class="pz" aria-label="كيف أعمل">
@@ -745,9 +867,34 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
   </div>
 </section>
 
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap fq">
+    <div class="q-s"><h2 class="sp">أسئلة قبل أن <em>نبدأ</em></h2><p class="lead">إجابات مختصرة عمّا يسألني عنه العملاء عادة قبل أي مشروع.</p>
+      <a class="q-w wa-link" href="#contact" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2Z"/></svg></i><span><b>لم تجد سؤالك؟</b><span>اسألني على واتساب، والرد مني شخصيًا.</span></span><em>←</em></a>
+    </div>
+    <div class="q-l" id="ql">
+<div class="q-i open"><button class="q-q" type="button" aria-expanded="true"><i>01</i><span>هل تعمل مع عملاء في السعودية عن بُعد؟</span><b></b></button><div class="q-a"><div><p>نعم، وأغلب عملائي هناك. كل هذه المشاريع حقيقية لعملاء سعوديين، بُنيت ونُشرت عن بُعد بالكامل: شركة تقنية، وجمعية ثقافية مرخّصة، ومتجر لخدمات المعلمين والمعلمات، ومنصة تعليمية متكاملة، وموقع تعريفي لمصمم جرافيكس.</p><div class="jtags"><a href="#p-mathaq" data-open="mathaq">ميثاق إيدج</a><a href="#p-vision" data-open="vision">جمعية رؤية الثقافة</a><a href="#p-tamayuz" data-open="tamayuz">متجر التميز</a><a href="#p-noura" data-open="noura">منصة نورة</a><a href="#p-anda" data-open="anda">ANDA</a></div></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>02</i><span>ما الذي تبنيه بالضبط؟</span><b></b></button><div class="q-a"><div><p>مواقع الشركات والجمعيات، والمتاجر الإلكترونية، والمنصات التعليمية، ومعارض الأعمال، وتطبيقات الجوال. وكل مشروع بهوية خاصة به، لا قالب مكرر.</p></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>03</i><span>ما التقنيات التي تستخدمها؟</span><b></b></button><div class="q-a"><div><p>للواجهات: React وTailwind CSS مع حركة مدروسة. للخادم ولوحات التحكم: PHP وLaravel. للجوال: Flutter. وأختار لكل مشروع ما يناسبه هو، لا ما اعتدت عليه. القائمة الكاملة في قسم «أدواتي».</p></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>04</i><span>كم يستغرق تنفيذ المشروع؟</span><b></b></button><div class="q-a"><div><p>يعتمد على حجمه. بعد أول محادثة أرسل لك المراحل مكتوبة مع تقدير لكل مرحلة، وتتابع نسخة تجريبية على رابط حقيقي بدل أن تنتظر النهاية.</p></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>05</i><span>ليس عندي تصميم ولا هوية، هل تبدأ من الصفر؟</span><b></b></button><div class="q-a"><div><p>نعم. أقترح الألوان والخطوط وأسلوب الحركة بما يناسب جمهورك، وتراها على الشاشة قبل أن نكمل البناء. وإن كانت عندك هوية جاهزة، ألتزم بها كما هي.</p></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>06</i><span>هل يعمل الموقع جيدًا على الجوال وباللغة العربية؟</span><b></b></button><div class="q-a"><div><p>هذا أول ما أبدأ به. أصمّم للجوال أولًا لأن أغلب زوارك يأتون منه، والواجهات عربية كاملة من اليمين لليسار بخطوط عربية واضحة.</p></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>07</i><span>ماذا بعد التسليم؟</span><b></b></button><div class="q-a"><div><p>أساعدك في النطاق والاستضافة والنشر، وأبقى معك بعد الإطلاق لإصلاح ما يظهر وتحسينه. وعملي اليومي مهندس دعم فني، فالمتابعة جزء من طبيعتي لا خدمة إضافية.</p></div></div></div>
+<div class="q-i"><button class="q-q" type="button" aria-expanded="false"><i>08</i><span>كيف نبدأ؟</span><b></b></button><div class="q-a"><div><p>اكتب فكرتك في سطرين في نموذج التواصل بالأسفل، أو راسلني مباشرة على واتساب، وأرد عليك بنفسي.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="contact" style="padding-top:0">
   <div class="wrap cg">
-    <div><h2 class="sp" style="font-size:clamp(48px,7vw,96px)">لنتحدث.</h2><p class="lead">اختر نوع مشروعك واكتب فكرتك في سطرين، وأجهّز لك الرسالة جاهزة للإرسال.</p><div class="reach" id="reach"></div></div>
+    <div><h2 class="sp" style="font-size:clamp(48px,7vw,96px)">لنتحدث.</h2><p class="lead">اختر نوع مشروعك واكتب فكرتك في سطرين، وتظهر رسالتك هنا كما ستصلني على واتساب.</p><div class="wa" id="wa">
+        <div class="wa-h"><span class="wa-av">ع<i></i></span><div><b>عمار العزعزي</b><small id="wst">يرد بنفسه على رسالتك</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.2Z"/></svg></div>
+        <div class="wa-chat" id="wch"><div class="wa-b in">أهلًا 👋 احكِ لي عن فكرتك في سطرين، وأرد عليك بنفسي.<time>عمار</time></div><div class="wa-b out" id="wout"></div></div>
+        <div class="wa-n"><div><small>رقم واتساب</small><span id="wnum"></span></div><button type="button" id="wcp">نسخ الرقم</button></div>
+        <a class="wa-go wa-link" href="#contact" target="_blank" rel="noopener">أرسل رسالتك على واتساب<em>←</em></a>
+      </div>
+      <a class="ghc" href="https://github.com/Ammarabdulazeeze" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></i><span><b>تريد رؤية الكود؟</b><span>github.com/Ammarabdulazeeze</span></span><em>↖</em></a>
+      <div class="reach" id="reach"></div></div>
     <form class="form rv" id="brief">
       <div><span class="lb">نوع المشروع</span><div class="opts" id="ptype"></div></div>
       <div><span class="lb">متى تحتاجه؟</span><div class="opts" id="ptime"></div></div>
@@ -762,7 +909,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
 
 <footer>
   <div class="giant sp" id="giant">عمار العزعزي</div>
-  <div class="fb"><span>© 2026 عمار العزعزي</span><nav><a href="#work">المشاريع</a><a href="#lab">أدواتي</a><a href="#archive">كل الأعمال</a><a href="#contact">تواصل</a><a href="#home">العودة للأعلى ↑</a></nav></div>
+  <div class="fb"><span>© 2026 عمار العزعزي</span><nav><a href="#work">المشاريع</a><a href="#lab">أدواتي</a><a href="#archive">كل الأعمال</a><a href="#faq">الأسئلة</a><a href="#contact">تواصل</a><a href="https://github.com/Ammarabdulazeeze" target="_blank" rel="noopener">GitHub</a><a href="#home">العودة للأعلى ↑</a></nav></div>
 </footer>
 
 <div class="fx" id="fx" data-lenis-prevent role="dialog" aria-modal="true" aria-label="عرض مركّز"><span class="fxh">اضغط Esc أو ✕ للعودة</span><svg id="fxs" aria-hidden="true"></svg><div id="fxi"></div><button class="fxx" id="fxx" type="button" aria-label="إغلاق">✕</button></div>
@@ -952,6 +1099,20 @@ const wa=CONTACT.whatsapp.replace(/\D/g,"");let waA=null;const updWa=()=>{if(waA
 if(wa){waA=document.createElement("a");waA.className="btn ac";waA.target="_blank";waA.rel="noopener";waA.textContent="أرسلها على واتساب";$("#fa").prepend(waA)}
 opt("#ptype",TY,"ty");opt("#ptime",TI,"ti");$("#fn").oninput=msg;$("#fi").oninput=msg;msg();
 $("#reach").innerHTML=[wa&&[`https://wa.me/${wa}`,"واتساب","+"+wa],CONTACT.email&&[`mailto:${CONTACT.email}`,"البريد",CONTACT.email]].filter(Boolean).map(([h,l,v])=>`<a href="${h}" target="_blank" rel="noopener">${l}<span>${v}</span></a>`).join("");
+/* journey + faq + whatsapp card */
+{const jl=$("#jl");if(jl){const its=[...jl.querySelectorAll(".jc")],jf=$("#jfill"),jn=$("#jn"),jt=$("#jt"),jd=$("#jd"),jb=$("#jbf");let last=-1,qd=0;
+ const upd=()=>{qd=0;const r=jl.getBoundingClientRect(),m=innerHeight*.55,p=Math.min(1,Math.max(0,(m-r.top)/r.height));jf.style.setProperty("--jf",(p*100).toFixed(1)+"%");let a=0;its.forEach((el,i)=>{if(el.getBoundingClientRect().top<m)a=i});its.forEach((el,i)=>el.classList.toggle("on",i<=a&&r.top<m));jb.style.setProperty("--jp",((a+1)/its.length*100)+"%");if(a!==last){last=a;jn.textContent=String(a+1).padStart(2,"0");jt.textContent=its[a].dataset.t;jd.textContent=its[a].dataset.d}};
+ addEventListener("scroll",()=>{if(!qd){qd=1;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",upd);upd()}}
+$$("#ql .q-q").forEach(b=>b.addEventListener("click",()=>{const it=b.parentElement,o=!it.classList.contains("open");$$("#ql .q-i.open").forEach(x=>{if(x!==it){x.classList.remove("open");x.querySelector(".q-q").setAttribute("aria-expanded","false")}});it.classList.toggle("open",o);b.setAttribute("aria-expanded",String(o))}));
+{const w=CONTACT.whatsapp;if(w){const pretty="+"+w.replace(/^(\d{3})(\d{3})(\d{3})(\d{3})$/,"$1 $2 $3 $4");$("#wnum").textContent=pretty;
+ const setHref=()=>{const t=$("#msg")?$("#msg").textContent:"";$$(".wa-link").forEach(a=>a.href=`https://wa.me/${w}`+(t&&a.classList.contains("wa-go")?`?text=${encodeURIComponent(t)}`:""))};
+ const out=$("#wout"),st=$("#wst");let tt=0;
+ const mirror=()=>{const t=($("#msg")||{}).textContent||"";out.innerHTML="";out.append(t);const tm=document.createElement("time");tm.textContent="✓✓ الآن";out.append(tm);setHref()};
+ if($("#msg"))new MutationObserver(mirror).observe($("#msg"),{childList:true,characterData:true,subtree:true});
+ $("#brief")&&$("#brief").addEventListener("input",()=>{st.textContent="يكتب…";st.classList.add("typing");clearTimeout(tt);tt=setTimeout(()=>{st.textContent="يرد بنفسه على رسالتك";st.classList.remove("typing")},900)});
+ $("#wcp").onclick=async()=>{try{await navigator.clipboard.writeText("+"+w);$("#wcp").textContent="نُسخ ✓"}catch(_){$("#wcp").textContent=pretty}setTimeout(()=>$("#wcp").textContent="نسخ الرقم",1400)};
+ mirror();$("#reach").style.display="none"}else $("#wa").style.display="none"}
+
 $("#brief").onsubmit=async e=>{e.preventDefault();try{await navigator.clipboard.writeText($("#msg").textContent);$("#ok").textContent="نُسخت الرسالة، الصقها حيث تريد."}catch(_){const r=document.createRange();r.selectNodeContents($("#msg"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("#ok").textContent="النص محدَّد، انسخه يدويًا."}};
 
 /* smooth scroll */

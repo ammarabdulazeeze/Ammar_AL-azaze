@@ -296,22 +296,45 @@ p{margin:0}
 .chip span{color:var(--mut);margin-inline-start:6px;font-variant-numeric:tabular-nums}
 .chip.on{background:var(--ink);color:#fff;box-shadow:none}.chip.on span{color:rgba(255,255,255,.6)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;margin-top:28px}
-.card{--x:50%;--y:50%;position:relative;border-radius:24px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;cursor:pointer;border:0;text-align:start;padding:0}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x) var(--y),color-mix(in srgb,var(--c) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{--x:50%;--y:50%;position:relative;border-radius:28px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 rgba(0,0,0,.02);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;cursor:pointer;border:0;text-align:start;padding:0;transition:transform .7s var(--e),box-shadow .5s}
+.card:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line),0 40px 70px -36px color-mix(in srgb,var(--c) 55%,rgba(0,0,0,.4))}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--x) var(--y),color-mix(in srgb,var(--c) 10%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
 .card:hover::after{opacity:1}
 .card.hide{display:none}
-.th{aspect-ratio:16/10;overflow:hidden;background:var(--t)}
-.th img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.6s var(--e)}
-.card:hover .th img{transform:scale(1.06)}
-.th.tall{display:flex;justify-content:center;align-items:center;gap:6%}
-.th.tall .dev{width:21%;transition:transform 1.2s var(--e)}
-.card:hover .th.tall .dev:first-child{transform:translateY(-4px) rotate(-3deg)}.card:hover .th.tall .dev:last-child{transform:translateY(-4px) rotate(3deg)}
-.th.type{display:grid;place-items:center;font:800 clamp(46px,5vw,66px) var(--d);color:var(--c)}
-.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px}
-.cb h3{font-size:20px}
-.cb p{color:var(--mut);font-size:14px;line-height:1.65}
-.tg2{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:10px}
-.tg2 b{font-weight:600;color:var(--c)}
+.k-m{position:relative;aspect-ratio:16/11.5;margin:8px 8px 0;border-radius:22px;overflow:hidden;background:radial-gradient(120% 100% at 85% 0%,color-mix(in srgb,var(--c) 30%,#fff) 0%,var(--t) 55%,color-mix(in srgb,var(--c) 14%,#fff) 100%);isolation:isolate}
+.k-m::before{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--c) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(90% 80% at 50% 30%,#000,transparent);mask:radial-gradient(90% 80% at 50% 30%,#000,transparent);z-index:-1}
+.k-num{position:absolute;top:12px;inset-inline-end:16px;font:800 46px/1 var(--d);color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--c) 45%,transparent);letter-spacing:-.04em;z-index:0;transition:transform .8s var(--e)}
+.card:hover .k-num{transform:translateY(-4px)}
+.k-sec{position:absolute;top:14px;inset-inline-start:14px;z-index:4;font:600 12px var(--d);color:var(--ink);background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:5px 11px;border-radius:99px;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+.k-bw{position:absolute;left:9%;right:9%;top:22%;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 30px 50px -24px color-mix(in srgb,var(--c) 60%,rgba(0,0,0,.45));transform:perspective(900px) rotateX(8deg) translateY(6px);transform-origin:50% 100%;transition:transform .9s var(--e);bottom:-2px}
+.card:hover .k-bw{transform:perspective(900px) rotateX(0) translateY(-6px)}
+.k-bar{height:20px;display:flex;align-items:center;gap:4px;padding:0 8px;background:#f4f4f1;border-bottom:1px solid #ebebe6}
+.k-bar i{width:6px;height:6px;border-radius:50%;background:#d9d9d3}
+.k-bar s{flex:1;text-align:center;font:500 9px ui-monospace,Menlo,monospace;color:#8a8a85;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-inline-end:20px}
+.k-vp{position:relative;height:calc(100% - 20px);overflow:hidden}
+.k-vp img{position:absolute;left:0;top:0;width:100%;transform:translateY(0);transition:top 7s cubic-bezier(.45,0,.55,1),transform 7s cubic-bezier(.45,0,.55,1)}
+.card:hover .k-vp img,.card.live .k-vp img{top:100%;transform:translateY(-100%)}
+.k-ph{position:absolute;inset-inline-end:5%;bottom:-18%;width:19%;z-index:2;transform:rotate(-7deg);transition:transform .9s var(--e)}
+.card:hover .k-ph{transform:rotate(0) translateY(-14%)}
+.k-apps{position:absolute;inset:16% 0 -8%;display:flex;justify-content:center;align-items:flex-start;gap:5%}
+.k-apps .dev{width:27%;transition:transform 1s var(--e)}
+.k-apps .dev:first-child{transform:rotate(-5deg) translateY(6%)}.k-apps .dev:last-child{transform:rotate(5deg)}
+.card:hover .k-apps .dev:first-child{transform:rotate(-8deg) translateY(-2%)}.card:hover .k-apps .dev:last-child{transform:rotate(8deg) translateY(-8%)}
+.k-type{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(52px,6vw,76px) var(--d);color:var(--c);text-shadow:0 20px 40px color-mix(in srgb,var(--c) 30%,transparent)}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.k-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cb h3{font-size:22px;font-weight:800}
+.k-go{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px var(--d);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);transition:all .5s var(--e)}
+.card:hover .k-go{background:var(--ac);box-shadow:none;transform:rotate(-45deg) scale(1.08)}
+.cb p{color:var(--mut);font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.k-tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.k-tool{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--h) 10%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h) 20%,transparent);color:var(--h);transition:transform .4s var(--e)}
+.k-tool svg{fill:currentColor}.k-tool .mono{font:800 10px var(--d);color:var(--h)}
+.k-more{width:auto;padding:0 8px;font:700 11px var(--d);color:var(--mut);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.card:hover .k-tool{transform:translateY(-2px)}.card:hover .k-tool:nth-child(2){transition-delay:.04s}.card:hover .k-tool:nth-child(3){transition-delay:.08s}.card:hover .k-tool:nth-child(4){transition-delay:.12s}.card:hover .k-tool:nth-child(5){transition-delay:.16s}
+.tg2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.tg2 b{font-weight:700;color:var(--c)}
 
 /* about */
 /* process: build scene */
@@ -905,10 +928,14 @@ addEventListener("resize",()=>{if(fxOpen)fxLayout()});
 
 /* archive */
 $("#fil").innerHTML=[["all","الكل",P.length],...Object.entries(S).map(([s,[h]])=>[s,h,cnt(s)])].map(([s,h,n])=>`<button class="chip${s==="all"?" on":""}" data-f="${s}">${h}<span>${n}</span></button>`).join("");
-$("#grid").innerHTML=P.map(p=>{const th=p.type?`<div class="th type">${p.n}</div>`:p.app?`<div class="th tall">${p.app.map(a=>adev(p,a)).join("")}</div>`:`<div class="th"><img src="img/${p.k}.webp" alt="" loading="lazy"></div>`;return `<button class="card rv" data-s="${p.s}" data-open="${p.k}" data-cur="افتح" style="--c:${p.c};--t:${tint(p.c)};view-transition-name:c-${p.k}">${th}<div class="cb"><h3>${p.n}</h3><p>${p.d}</p><div class="tg2"><b>${p.t}</b><span dir="ltr">${host(p.u)||"Mobile app"}</span></div></div></button>`}).join("");
+$("#grid").innerHTML=P.map((p,i)=>{const kc=n=>{const h=ICON[n]?ICON[n][1]:MONO[n]?MONO[n][1]:"#0b0b0c";const l=lumH(h);return l>.82||l<.12?"#0b0b0c":h};
+ const med=p.type?`<div class="k-type">${p.n}</div>`:p.app?`<div class="k-apps">${p.app.map(a=>adev(p,a)).join("")}</div>`:`<div class="k-bw"><div class="k-bar"><i></i><i></i><i></i><s dir="ltr">${host(p.u)}</s></div><div class="k-vp"><img src="img/${p.k}-full.webp" alt="" loading="lazy"></div></div><div class="k-ph">${dev(p.k+"-m")}</div>`;
+ const x=p.x||[],tl=x.slice(0,5).map(t=>`<span class="k-tool" title="${t}" style="--h:${kc(t)}">${logo(t,15)}</span>`).join("")+(x.length>5?`<span class="k-tool k-more" dir="ltr">+${x.length-5}</span>`:"");
+ return `<button class="card rv" data-s="${p.s}" data-open="${p.k}" data-cur="افتح" style="--c:${p.c};--t:${tint(p.c)};view-transition-name:c-${p.k}"><div class="k-m"><span class="k-num">${String(i+1).padStart(2,"0")}</span><span class="k-sec">${S[p.s][0]}</span>${med}</div><div class="cb"><div class="k-t"><h3>${p.n}</h3><span class="k-go" aria-hidden="true">↖</span></div><p>${p.d}</p><div class="k-tl">${tl}</div><div class="tg2"><b>${p.t}</b><span dir="ltr">${host(p.u)||"Android · iOS"}</span></div></div></button>`}).join("");
 const doFilter=s=>{$$("#fil .chip").forEach(b=>b.classList.toggle("on",b.dataset.f===s));$$(".card").forEach(c=>{c.classList.toggle("hide",s!=="all"&&c.dataset.s!==s);c.classList.add("in")})};
 const filter=s=>{if(document.startViewTransition&&!reduce)document.startViewTransition(()=>doFilter(s));else doFilter(s)};
 $$("#fil .chip").forEach(b=>b.onclick=()=>filter(b.dataset.f));
+if(matchMedia("(hover:none)").matches&&!reduce){const lo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("live",e.isIntersecting)),{threshold:.6});$$("#grid .card").forEach(c=>lo.observe(c))}
 $("#grid").addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")});
 
 /* contact brief */
